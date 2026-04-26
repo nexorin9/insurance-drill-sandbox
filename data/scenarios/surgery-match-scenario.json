@@ -1,0 +1,18 @@
+{
+  "scenarioId": "surgery-match-scenario",
+  "name": "手术诊断匹配演练",
+  "description": "针对手术操作与诊断不匹配的专项演练，检查是否存在高套分组问题",
+  "category": "surgery",
+  "targetRules": ["DRG-002", "DX-001", "SUR-001"],
+  "includedCategories": ["surgery", "diagnosis"],
+  "excludedCategories": [],
+  "riskThreshold": {
+    "high": 0.5,
+    "medium": 0.25
+  },
+  "recommendedActions": [
+    "核实手术操作与诊断的匹配性",
+    "检查手术编码准确性",
+    "审核是否存在诊断升级"
+  ]
+}

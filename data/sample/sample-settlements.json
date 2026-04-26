@@ -1,0 +1,839 @@
+[
+  {
+    "recordId": "R001",
+    "patientId": "P001",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I21.0", "I25.1"],
+    "surgeryCode": "36.1",
+    "surgeryName": "心脏支架置入术",
+    "billingItems": [
+      {"code": "C001", "name": "阿司匹林", "quantity": 30, "price": 2.5, "amount": 75, "category": "药品"},
+      {"code": "C002", "name": "氯吡格雷", "quantity": 30, "price": 8.3, "amount": 249, "category": "药品"},
+      {"code": "M001", "name": "冠脉支架", "quantity": 2, "price": 8000, "amount": 16000, "category": "材料"},
+      {"code": "S001", "name": "PCI手术", "quantity": 1, "price": 5000, "amount": 5000, "category": "手术"}
+    ],
+    "totalAmount": 22000,
+    "settlementDate": "2026-03-15",
+    "drgCode": "FR11",
+    "drgName": "经皮心脏支架置入术"
+  },
+  {
+    "recordId": "R002",
+    "patientId": "P002",
+    "deptCode": "D02",
+    "deptName": "呼吸科",
+    "diagnosisCodes": ["J18.9", "J44.1"],
+    "billingItems": [
+      {"code": "A001", "name": "抗生素A", "quantity": 10, "price": 45, "amount": 450, "category": "药品"},
+      {"code": "L001", "name": "胸部CT", "quantity": 2, "price": 350, "amount": 700, "category": "检查"}
+    ],
+    "totalAmount": 1200,
+    "settlementDate": "2026-03-15",
+    "drgCode": "EH13",
+    "drgName": "细菌性肺炎"
+  },
+  {
+    "recordId": "R003",
+    "patientId": "P003",
+    "deptCode": "D03",
+    "deptName": "骨科",
+    "diagnosisCodes": ["S72.0"],
+    "surgeryCode": "79.51",
+    "surgeryName": "髋关节置换术",
+    "billingItems": [
+      {"code": "M002", "name": "人工髋关节", "quantity": 1, "price": 25000, "amount": 25000, "category": "材料"},
+      {"code": "S002", "name": "关节置换术", "quantity": 1, "price": 8000, "amount": 8000, "category": "手术"},
+      {"code": "A003", "name": "麻醉用药", "quantity": 5, "price": 120, "amount": 600, "category": "药品"}
+    ],
+    "totalAmount": 36000,
+    "settlementDate": "2026-03-16",
+    "drgCode": "IC43",
+    "drgName": "髋关节置换术"
+  },
+  {
+    "recordId": "R004",
+    "patientId": "P004",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I10", "I25.0"],
+    "billingItems": [
+      {"code": "A002", "name": "降压药", "quantity": 30, "price": 3.5, "amount": 105, "category": "药品"},
+      {"code": "C003", "name": "调脂药", "quantity": 30, "price": 6.2, "amount": 186, "category": "药品"}
+    ],
+    "totalAmount": 350,
+    "settlementDate": "2026-03-16",
+    "drgCode": "FT25",
+    "drgName": "原发性高血压"
+  },
+  {
+    "recordId": "R005",
+    "patientId": "P005",
+    "deptCode": "D04",
+    "deptName": "消化内科",
+    "diagnosisCodes": ["K29.5", "K74.6"],
+    "surgeryCode": "42.23",
+    "surgeryName": "胃镜检查",
+    "billingItems": [
+      {"code": "E001", "name": "胃镜", "quantity": 1, "price": 400, "amount": 400, "category": "检查"},
+      {"code": "A004", "name": "麻醉药", "quantity": 2, "price": 80, "amount": 160, "category": "药品"}
+    ],
+    "totalAmount": 620,
+    "settlementDate": "2026-03-17",
+    "drgCode": "GI15",
+    "drgName": "胃镜检查"
+  },
+  {
+    "recordId": "R006",
+    "patientId": "P006",
+    "deptCode": "D05",
+    "deptName": "神经内科",
+    "diagnosisCodes": ["I63.9", "I10"],
+    "billingItems": [
+      {"code": "A001", "name": "阿司匹林", "quantity": 25, "price": 2.5, "amount": 62.5, "category": "药品"},
+      {"code": "C004", "name": "活血化瘀药", "quantity": 20, "price": 15, "amount": 300, "category": "药品"},
+      {"code": "M003", "name": "留置针", "quantity": 3, "price": 8, "amount": 24, "category": "材料"}
+    ],
+    "totalAmount": 450,
+    "settlementDate": "2026-03-17",
+    "drgCode": "BZ15",
+    "drgName": "脑梗死"
+  },
+  {
+    "recordId": "R007",
+    "patientId": "P007",
+    "deptCode": "D06",
+    "deptName": "普外科",
+    "diagnosisCodes": ["K35.9"],
+    "surgeryCode": "47.51",
+    "surgeryName": "阑尾切除术",
+    "billingItems": [
+      {"code": "S003", "name": "阑尾切除术", "quantity": 1, "price": 3500, "amount": 3500, "category": "手术"},
+      {"code": "A005", "name": "抗生素", "quantity": 5, "price": 35, "amount": 175, "category": "药品"}
+    ],
+    "totalAmount": 3800,
+    "settlementDate": "2026-03-18",
+    "drgCode": "GB10",
+    "drgName": "急性阑尾炎"
+  },
+  {
+    "recordId": "R008",
+    "patientId": "P008",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I21.0"],
+    "surgeryCode": "36.1",
+    "surgeryName": "心脏支架置入术",
+    "billingItems": [
+      {"code": "C001", "name": "阿司匹林", "quantity": 30, "price": 2.5, "amount": 75, "category": "药品"},
+      {"code": "M001", "name": "冠脉支架", "quantity": 3, "price": 9000, "amount": 27000, "category": "材料"},
+      {"code": "S001", "name": "PCI手术", "quantity": 1, "price": 6000, "amount": 6000, "category": "手术"}
+    ],
+    "totalAmount": 36000,
+    "settlementDate": "2026-03-18",
+    "drgCode": "FR11",
+    "drgName": "经皮心脏支架置入术"
+  },
+  {
+    "recordId": "R009",
+    "patientId": "P009",
+    "deptCode": "D07",
+    "deptName": "内分泌科",
+    "diagnosisCodes": ["E11.9"],
+    "billingItems": [
+      {"code": "A006", "name": "二甲双胍", "quantity": 60, "price": 1.8, "amount": 108, "category": "药品"},
+      {"code": "C005", "name": "血糖试纸", "quantity": 100, "price": 1.5, "amount": 150, "category": "材料"}
+    ],
+    "totalAmount": 300,
+    "settlementDate": "2026-03-19",
+    "drgCode": "KJ25",
+    "drgName": "2型糖尿病"
+  },
+  {
+    "recordId": "R010",
+    "patientId": "P010",
+    "deptCode": "D08",
+    "deptName": "泌尿外科",
+    "diagnosisCodes": ["N20.0"],
+    "surgeryCode": "55.51",
+    "surgeryName": "肾结石取石术",
+    "billingItems": [
+      {"code": "S004", "name": "输尿管镜取石", "quantity": 1, "price": 5500, "amount": 5500, "category": "手术"},
+      {"code": "M004", "name": "取石网篮", "quantity": 1, "price": 2000, "amount": 2000, "category": "材料"},
+      {"code": "A007", "name": "抗生素", "quantity": 3, "price": 45, "amount": 135, "category": "药品"}
+    ],
+    "totalAmount": 7800,
+    "settlementDate": "2026-03-19",
+    "drgCode": "LJ23",
+    "drgName": "输尿管结石"
+  },
+  {
+    "recordId": "R011",
+    "patientId": "P011",
+    "deptCode": "D02",
+    "deptName": "呼吸科",
+    "diagnosisCodes": ["J44.1", "J18.9"],
+    "surgeryCode": "99.99",
+    "surgeryName": "气管切开术",
+    "billingItems": [
+      {"code": "A001", "name": "抗生素A", "quantity": 15, "price": 45, "amount": 675, "category": "药品"},
+      {"code": "S005", "name": "气管切开术", "quantity": 1, "price": 3000, "amount": 3000, "category": "手术"}
+    ],
+    "totalAmount": 4000,
+    "settlementDate": "2026-03-20",
+    "drgCode": "EH13",
+    "drgName": "细菌性肺炎"
+  },
+  {
+    "recordId": "R012",
+    "patientId": "P012",
+    "deptCode": "D03",
+    "deptName": "骨科",
+    "diagnosisCodes": ["S82.0"],
+    "surgeryCode": "79.51",
+    "surgeryName": "髋关节置换术",
+    "billingItems": [
+      {"code": "M002", "name": "人工髋关节", "quantity": 1, "price": 28000, "amount": 28000, "category": "材料"},
+      {"code": "S002", "name": "关节置换术", "quantity": 1, "price": 9000, "amount": 9000, "category": "手术"},
+      {"code": "M005", "name": "骨水泥", "quantity": 2, "price": 3000, "amount": 6000, "category": "材料"}
+    ],
+    "totalAmount": 45000,
+    "settlementDate": "2026-03-20",
+    "drgCode": "IC43",
+    "drgName": "髋关节置换术"
+  },
+  {
+    "recordId": "R013",
+    "patientId": "P013",
+    "deptCode": "D09",
+    "deptName": "肿瘤科",
+    "diagnosisCodes": ["C34.9"],
+    "surgeryCode": "32.49",
+    "surgeryName": "肺叶切除术",
+    "billingItems": [
+      {"code": "S006", "name": "肺叶切除", "quantity": 1, "price": 15000, "amount": 15000, "category": "手术"},
+      {"code": "A008", "name": "化疗药", "quantity": 5, "price": 200, "amount": 1000, "category": "药品"},
+      {"code": "M006", "name": "止血材料", "quantity": 3, "price": 500, "amount": 1500, "category": "材料"}
+    ],
+    "totalAmount": 18000,
+    "settlementDate": "2026-03-21",
+    "drgCode": "CB41",
+    "drgName": "肺叶切除术"
+  },
+  {
+    "recordId": "R014",
+    "patientId": "P014",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I25.1", "I10"],
+    "billingItems": [
+      {"code": "C002", "name": "氯吡格雷", "quantity": 30, "price": 8.3, "amount": 249, "category": "药品"},
+      {"code": "A009", "name": "降脂药", "quantity": 30, "price": 12, "amount": 360, "category": "药品"}
+    ],
+    "totalAmount": 650,
+    "settlementDate": "2026-03-21",
+    "drgCode": "FT25",
+    "drgName": "冠状动脉粥样硬化"
+  },
+  {
+    "recordId": "R015",
+    "patientId": "P015",
+    "deptCode": "D10",
+    "deptName": "肾内科",
+    "diagnosisCodes": ["N18.9"],
+    "surgeryCode": "38.95",
+    "surgeryName": "血液透析",
+    "billingItems": [
+      {"code": "S007", "name": "血液透析", "quantity": 12, "price": 450, "amount": 5400, "category": "手术"},
+      {"code": "A010", "name": "透析用药", "quantity": 12, "price": 50, "amount": 600, "category": "药品"}
+    ],
+    "totalAmount": 6200,
+    "settlementDate": "2026-03-22",
+    "drgCode": "LR43",
+    "drgName": "慢性肾脏病"
+  },
+  {
+    "recordId": "R016",
+    "patientId": "P016",
+    "deptCode": "D11",
+    "deptName": "眼科",
+    "diagnosisCodes": ["H25.9"],
+    "surgeryCode": "13.41",
+    "surgeryName": "白内障手术",
+    "billingItems": [
+      {"code": "S008", "name": "白内障超声乳化", "quantity": 1, "price": 3500, "amount": 3500, "category": "手术"},
+      {"code": "M007", "name": "人工晶体", "quantity": 1, "price": 5000, "amount": 5000, "category": "材料"}
+    ],
+    "totalAmount": 8800,
+    "settlementDate": "2026-03-22",
+    "drgCode": "CJ45",
+    "drgName": "白内障手术"
+  },
+  {
+    "recordId": "R017",
+    "patientId": "P017",
+    "deptCode": "D02",
+    "deptName": "呼吸科",
+    "diagnosisCodes": ["J45.9"],
+    "billingItems": [
+      {"code": "A011", "name": "吸入糖皮质激素", "quantity": 1, "price": 180, "amount": 180, "category": "药品"},
+      {"code": "B001", "name": "肺功能检查", "quantity": 1, "price": 200, "amount": 200, "category": "检查"}
+    ],
+    "totalAmount": 420,
+    "settlementDate": "2026-03-23",
+    "drgCode": "RE14",
+    "drgName": "哮喘"
+  },
+  {
+    "recordId": "R018",
+    "patientId": "P018",
+    "deptCode": "D12",
+    "deptName": "血液科",
+    "diagnosisCodes": ["D69.6"],
+    "billingItems": [
+      {"code": "A012", "name": "免疫球蛋白", "quantity": 5, "price": 600, "amount": 3000, "category": "药品"},
+      {"code": "L002", "name": "骨髓检查", "quantity": 1, "price": 800, "amount": 800, "category": "检查"}
+    ],
+    "totalAmount": 4000,
+    "settlementDate": "2026-03-23",
+    "drgCode": "RE43",
+    "drgName": "血小板减少症"
+  },
+  {
+    "recordId": "R019",
+    "patientId": "P019",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I48.9"],
+    "surgeryCode": "37.8",
+    "surgeryName": "心脏射频消融术",
+    "billingItems": [
+      {"code": "S009", "name": "射频消融术", "quantity": 1, "price": 12000, "amount": 12000, "category": "手术"},
+      {"code": "M008", "name": "消融导管", "quantity": 1, "price": 8000, "amount": 8000, "category": "材料"},
+      {"code": "A001", "name": "阿司匹林", "quantity": 30, "price": 2.5, "amount": 75, "category": "药品"}
+    ],
+    "totalAmount": 21000,
+    "settlementDate": "2026-03-24",
+    "drgCode": "FE19",
+    "drgName": "心房颤动"
+  },
+  {
+    "recordId": "R020",
+    "patientId": "P020",
+    "deptCode": "D13",
+    "deptName": "皮肤科",
+    "diagnosisCodes": ["L40.9"],
+    "billingItems": [
+      {"code": "A013", "name": "生物制剂", "quantity": 4, "price": 800, "amount": 3200, "category": "药品"},
+      {"code": "C006", "name": "外用药", "quantity": 3, "price": 50, "amount": 150, "category": "药品"}
+    ],
+    "totalAmount": 3400,
+    "settlementDate": "2026-03-24",
+    "drgCode": "ME15",
+    "drgName": "银屑病"
+  },
+  {
+    "recordId": "R021",
+    "patientId": "P021",
+    "deptCode": "D04",
+    "deptName": "消化内科",
+    "diagnosisCodes": ["K76.0"],
+    "surgeryCode": "54.95",
+    "surgeryName": "肝穿刺活检",
+    "billingItems": [
+      {"code": "S010", "name": "肝穿刺", "quantity": 1, "price": 800, "amount": 800, "category": "手术"},
+      {"code": "L003", "name": "病理检查", "quantity": 1, "price": 500, "amount": 500, "category": "检查"}
+    ],
+    "totalAmount": 1500,
+    "settlementDate": "2026-03-25",
+    "drgCode": "GU10",
+    "drgName": "肝硬化"
+  },
+  {
+    "recordId": "R022",
+    "patientId": "P022",
+    "deptCode": "D14",
+    "deptName": "感染科",
+    "diagnosisCodes": ["A09.9"],
+    "billingItems": [
+      {"code": "A001", "name": "抗生素A", "quantity": 7, "price": 45, "amount": 315, "category": "药品"},
+      {"code": "L004", "name": "肝功能检查", "quantity": 1, "price": 120, "amount": 120, "category": "检查"}
+    ],
+    "totalAmount": 480,
+    "settlementDate": "2026-03-25",
+    "drgCode": "FL15",
+    "drgName": "感染性腹泻"
+  },
+  {
+    "recordId": "R023",
+    "patientId": "P023",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I50.0"],
+    "surgeryCode": "31.1",
+    "surgeryName": "起搏器植入术",
+    "billingItems": [
+      {"code": "S011", "name": "起搏器植入", "quantity": 1, "price": 18000, "amount": 18000, "category": "手术"},
+      {"code": "M009", "name": "起搏器", "quantity": 1, "price": 35000, "amount": 35000, "category": "材料"}
+    ],
+    "totalAmount": 55000,
+    "settlementDate": "2026-03-26",
+    "drgCode": "FE19",
+    "drgName": "心力衰竭"
+  },
+  {
+    "recordId": "R024",
+    "patientId": "P024",
+    "deptCode": "D15",
+    "deptName": "产科",
+    "diagnosisCodes": ["O80.9"],
+    "surgeryCode": "74.1",
+    "surgeryName": "剖宫产术",
+    "billingItems": [
+      {"code": "S012", "name": "剖宫产", "quantity": 1, "price": 4500, "amount": 4500, "category": "手术"},
+      {"code": "M010", "name": "术后镇痛泵", "quantity": 1, "price": 600, "amount": 600, "category": "材料"},
+      {"code": "A014", "name": "麻醉药", "quantity": 2, "price": 150, "amount": 300, "category": "药品"}
+    ],
+    "totalAmount": 5600,
+    "settlementDate": "2026-03-26",
+    "drgCode": "NZ13",
+    "drgName": "顺产"
+  },
+  {
+    "recordId": "R025",
+    "patientId": "P025",
+    "deptCode": "D02",
+    "deptName": "呼吸科",
+    "diagnosisCodes": ["J96.9"],
+    "surgeryCode": "96.04",
+    "surgeryName": "机械通气",
+    "billingItems": [
+      {"code": "S013", "name": "呼吸机辅助通气", "quantity": 5, "price": 800, "amount": 4000, "category": "手术"},
+      {"code": "A015", "name": "镇静药", "quantity": 10, "price": 30, "amount": 300, "category": "药品"}
+    ],
+    "totalAmount": 4500,
+    "settlementDate": "2026-03-27",
+    "drgCode": "EH23",
+    "drgName": "呼吸衰竭"
+  },
+  {
+    "recordId": "R026",
+    "patientId": "P026",
+    "deptCode": "D16",
+    "deptName": "精神科",
+    "diagnosisCodes": ["F32.9"],
+    "billingItems": [
+      {"code": "A016", "name": "抗抑郁药", "quantity": 30, "price": 3.5, "amount": 105, "category": "药品"},
+      {"code": "B002", "name": "心理测评", "quantity": 1, "price": 200, "amount": 200, "category": "检查"}
+    ],
+    "totalAmount": 350,
+    "settlementDate": "2026-03-27",
+    "drgCode": "ME25",
+    "drgName": "抑郁症"
+  },
+  {
+    "recordId": "R027",
+    "patientId": "P027",
+    "deptCode": "D03",
+    "deptName": "骨科",
+    "diagnosisCodes": ["S42.3"],
+    "surgeryCode": "79.32",
+    "surgeryName": "肱骨骨折切开复位",
+    "billingItems": [
+      {"code": "S014", "name": "骨折切开复位内固定", "quantity": 1, "price": 6500, "amount": 6500, "category": "手术"},
+      {"code": "M011", "name": "钢板", "quantity": 1, "price": 4000, "amount": 4000, "category": "材料"},
+      {"code": "A003", "name": "麻醉用药", "quantity": 3, "price": 120, "amount": 360, "category": "药品"}
+    ],
+    "totalAmount": 11000,
+    "settlementDate": "2026-03-28",
+    "drgCode": "IC23",
+    "drgName": "肱骨骨折"
+  },
+  {
+    "recordId": "R028",
+    "patientId": "P028",
+    "deptCode": "D17",
+    "deptName": "耳鼻喉科",
+    "diagnosisCodes": ["H66.9"],
+    "surgeryCode": "20.51",
+    "surgeryName": "乳突根治术",
+    "billingItems": [
+      {"code": "S015", "name": "乳突根治术", "quantity": 1, "price": 4000, "amount": 4000, "category": "手术"},
+      {"code": "M012", "name": "人工听骨", "quantity": 1, "price": 6000, "amount": 6000, "category": "材料"}
+    ],
+    "totalAmount": 10200,
+    "settlementDate": "2026-03-28",
+    "drgCode": "DR45",
+    "drgName": "中耳炎"
+  },
+  {
+    "recordId": "R029",
+    "patientId": "P029",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I21.0", "I25.0"],
+    "surgeryCode": "36.1",
+    "surgeryName": "心脏支架置入术",
+    "billingItems": [
+      {"code": "C001", "name": "阿司匹林", "quantity": 30, "price": 2.5, "amount": 75, "category": "药品"},
+      {"code": "M001", "name": "冠脉支架", "quantity": 2, "price": 8500, "amount": 17000, "category": "材料"},
+      {"code": "S001", "name": "PCI手术", "quantity": 1, "price": 5500, "amount": 5500, "category": "手术"}
+    ],
+    "totalAmount": 24000,
+    "settlementDate": "2026-03-29",
+    "drgCode": "FR11",
+    "drgName": "经皮心脏支架置入术"
+  },
+  {
+    "recordId": "R030",
+    "patientId": "P030",
+    "deptCode": "D18",
+    "deptName": "口腔科",
+    "diagnosisCodes": ["K08.1"],
+    "surgeryCode": "76.31",
+    "surgeryName": "拔牙术",
+    "billingItems": [
+      {"code": "S016", "name": "阻生牙拔除", "quantity": 1, "price": 300, "amount": 300, "category": "手术"},
+      {"code": "A017", "name": "止痛药", "quantity": 3, "price": 15, "amount": 45, "category": "药品"}
+    ],
+    "totalAmount": 380,
+    "settlementDate": "2026-03-29",
+    "drgCode": "DA13",
+    "drgName": "牙拔除术"
+  },
+  {
+    "recordId": "R031",
+    "patientId": "P031",
+    "deptCode": "D04",
+    "deptName": "消化内科",
+    "diagnosisCodes": ["K21.0"],
+    "surgeryCode": "44.13",
+    "surgeryName": "胃底折叠术",
+    "billingItems": [
+      {"code": "S017", "name": "腹腔镜胃底折叠术", "quantity": 1, "price": 9000, "amount": 9000, "category": "手术"},
+      {"code": "M013", "name": "补片", "quantity": 1, "price": 3000, "amount": 3000, "category": "材料"}
+    ],
+    "totalAmount": 12500,
+    "settlementDate": "2026-03-30",
+    "drgCode": "GB23",
+    "drgName": "胃食管反流"
+  },
+  {
+    "recordId": "R032",
+    "patientId": "P032",
+    "deptCode": "D05",
+    "deptName": "神经内科",
+    "diagnosisCodes": ["G40.9"],
+    "surgeryCode": "01.22",
+    "surgeryName": "癫痫灶切除术",
+    "billingItems": [
+      {"code": "S018", "name": "癫痫灶切除", "quantity": 1, "price": 18000, "amount": 18000, "category": "手术"},
+      {"code": "M014", "name": "术中导航", "quantity": 1, "price": 5000, "amount": 5000, "category": "材料"}
+    ],
+    "totalAmount": 24000,
+    "settlementDate": "2026-03-30",
+    "drgCode": "BN13",
+    "drgName": "癫痫"
+  },
+  {
+    "recordId": "R033",
+    "patientId": "P033",
+    "deptCode": "D06",
+    "deptName": "普外科",
+    "diagnosisCodes": ["K80.2"],
+    "surgeryCode": "51.24",
+    "surgeryName": "胆囊切除术",
+    "billingItems": [
+      {"code": "S019", "name": "腹腔镜胆囊切除", "quantity": 1, "price": 5500, "amount": 5500, "category": "手术"},
+      {"code": "A005", "name": "抗生素", "quantity": 3, "price": 35, "amount": 105, "category": "药品"}
+    ],
+    "totalAmount": 5800,
+    "settlementDate": "2026-03-31",
+    "drgCode": "GB10",
+    "drgName": "胆囊结石"
+  },
+  {
+    "recordId": "R034",
+    "patientId": "P034",
+    "deptCode": "D19",
+    "deptName": "风湿免疫科",
+    "diagnosisCodes": ["M05.9"],
+    "billingItems": [
+      {"code": "A013", "name": "生物制剂", "quantity": 4, "price": 850, "amount": 3400, "category": "药品"},
+      {"code": "B003", "name": "自身抗体检测", "quantity": 1, "price": 400, "amount": 400, "category": "检查"}
+    ],
+    "totalAmount": 3900,
+    "settlementDate": "2026-03-31",
+    "drgCode": "LK13",
+    "drgName": "类风湿关节炎"
+  },
+  {
+    "recordId": "R035",
+    "patientId": "P035",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I35.0"],
+    "surgeryCode": "35.22",
+    "surgeryName": "心脏瓣膜置换术",
+    "billingItems": [
+      {"code": "S020", "name": "瓣膜置换术", "quantity": 1, "price": 25000, "amount": 25000, "category": "手术"},
+      {"code": "M015", "name": "人工心脏瓣膜", "quantity": 1, "price": 40000, "amount": 40000, "category": "材料"},
+      {"code": "A018", "name": "抗凝药", "quantity": 10, "price": 25, "amount": 250, "category": "药品"}
+    ],
+    "totalAmount": 66000,
+    "settlementDate": "2026-04-01",
+    "drgCode": "FE21",
+    "drgName": "心脏瓣膜病"
+  },
+  {
+    "recordId": "R036",
+    "patientId": "P036",
+    "deptCode": "D20",
+    "deptName": "血管外科",
+    "diagnosisCodes": ["I74.0"],
+    "surgeryCode": "38.86",
+    "surgeryName": "下肢动脉支架植入",
+    "billingItems": [
+      {"code": "S021", "name": "动脉支架植入术", "quantity": 1, "price": 8000, "amount": 8000, "category": "手术"},
+      {"code": "M016", "name": "动脉支架", "quantity": 1, "price": 15000, "amount": 15000, "category": "材料"}
+    ],
+    "totalAmount": 24000,
+    "settlementDate": "2026-04-01",
+    "drgCode": "FE31",
+    "drgName": "下肢动脉硬化闭塞症"
+  },
+  {
+    "recordId": "R037",
+    "patientId": "P037",
+    "deptCode": "D02",
+    "deptName": "呼吸科",
+    "diagnosisCodes": ["J44.0"],
+    "surgeryCode": "60.21",
+    "surgeryName": "肺减容术",
+    "billingItems": [
+      {"code": "S022", "name": "肺减容术", "quantity": 1, "price": 12000, "amount": 12000, "category": "手术"},
+      {"code": "M017", "name": "切割缝合器", "quantity": 3, "price": 1500, "amount": 4500, "category": "材料"}
+    ],
+    "totalAmount": 17000,
+    "settlementDate": "2026-04-02",
+    "drgCode": "EH33",
+    "drgName": "COPD"
+  },
+  {
+    "recordId": "R038",
+    "patientId": "P038",
+    "deptCode": "D21",
+    "deptName": "疼痛科",
+    "diagnosisCodes": ["M54.5"],
+    "surgeryCode": "03.96",
+    "surgeryName": "疼痛射频治疗",
+    "billingItems": [
+      {"code": "S023", "name": "射频消融镇痛", "quantity": 2, "price": 2000, "amount": 4000, "category": "手术"},
+      {"code": "A019", "name": "镇痛药", "quantity": 5, "price": 40, "amount": 200, "category": "药品"}
+    ],
+    "totalAmount": 4300,
+    "settlementDate": "2026-04-02",
+    "drgCode": "NR13",
+    "drgName": "腰背痛"
+  },
+  {
+    "recordId": "R039",
+    "patientId": "P039",
+    "deptCode": "D03",
+    "deptName": "骨科",
+    "diagnosisCodes": ["M51.2"],
+    "surgeryCode": "80.81",
+    "surgeryName": "腰椎融合术",
+    "billingItems": [
+      {"code": "S024", "name": "腰椎融合术", "quantity": 1, "price": 12000, "amount": 12000, "category": "手术"},
+      {"code": "M018", "name": "椎间融合器", "quantity": 2, "price": 5000, "amount": 10000, "category": "材料"},
+      {"code": "M019", "name": "内固定材料", "quantity": 1, "price": 6000, "amount": 6000, "category": "材料"}
+    ],
+    "totalAmount": 29000,
+    "settlementDate": "2026-04-03",
+    "drgCode": "IC33",
+    "drgName": "腰椎间盘突出"
+  },
+  {
+    "recordId": "R040",
+    "patientId": "P040",
+    "deptCode": "D22",
+    "deptName": "康复科",
+    "diagnosisCodes": ["Z50.9"],
+    "billingItems": [
+      {"code": "B004", "name": "康复评定", "quantity": 10, "price": 80, "amount": 800, "category": "检查"},
+      {"code": "S025", "name": "物理治疗", "quantity": 10, "price": 100, "amount": 1000, "category": "手术"}
+    ],
+    "totalAmount": 2000,
+    "settlementDate": "2026-04-03",
+    "drgCode": "NR45",
+    "drgName": "康复治疗"
+  },
+  {
+    "recordId": "R041",
+    "patientId": "P041",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I10", "I25.0"],
+    "surgeryCode": "99.99",
+    "surgeryName": "其他心脏手术",
+    "billingItems": [
+      {"code": "C001", "name": "阿司匹林", "quantity": 30, "price": 2.5, "amount": 75, "category": "药品"},
+      {"code": "C002", "name": "氯吡格雷", "quantity": 30, "price": 8.3, "amount": 249, "category": "药品"},
+      {"code": "M001", "name": "冠脉支架", "quantity": 2, "price": 9000, "amount": 18000, "category": "材料"}
+    ],
+    "totalAmount": 60000,
+    "settlementDate": "2026-04-04",
+    "drgCode": "FR11",
+    "drgName": "经皮心脏支架置入术"
+  },
+  {
+    "recordId": "R042",
+    "patientId": "P042",
+    "deptCode": "D23",
+    "deptName": "中医科",
+    "diagnosisCodes": ["M54.4"],
+    "billingItems": [
+      {"code": "A020", "name": "中药饮片", "quantity": 7, "price": 50, "amount": 350, "category": "药品"},
+      {"code": "S026", "name": "针灸", "quantity": 5, "price": 60, "amount": 300, "category": "手术"}
+    ],
+    "totalAmount": 700,
+    "settlementDate": "2026-04-04",
+    "drgCode": "NR23",
+    "drgName": "腰痛"
+  },
+  {
+    "recordId": "R043",
+    "patientId": "P043",
+    "deptCode": "D24",
+    "deptName": "急诊科",
+    "diagnosisCodes": ["R10.3"],
+    "billingItems": [
+      {"code": "A021", "name": "解痉药", "quantity": 2, "price": 25, "amount": 50, "category": "药品"},
+      {"code": "L005", "name": "腹部B超", "quantity": 1, "price": 150, "amount": 150, "category": "检查"}
+    ],
+    "totalAmount": 250,
+    "settlementDate": "2026-04-05",
+    "drgCode": "FG13",
+    "drgName": "腹痛"
+  },
+  {
+    "recordId": "R044",
+    "patientId": "P044",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I21.0"],
+    "surgeryCode": "36.1",
+    "surgeryName": "心脏支架置入术",
+    "billingItems": [
+      {"code": "M001", "name": "冠脉支架", "quantity": 1, "price": 8500, "amount": 8500, "category": "材料"},
+      {"code": "S001", "name": "PCI手术", "quantity": 1, "price": 4500, "amount": 4500, "category": "手术"},
+      {"code": "C001", "name": "阿司匹林", "quantity": 30, "price": 2.5, "amount": 75, "category": "药品"}
+    ],
+    "totalAmount": 13500,
+    "settlementDate": "2026-04-05",
+    "drgCode": "FR11",
+    "drgName": "经皮心脏支架置入术"
+  },
+  {
+    "recordId": "R045",
+    "patientId": "P045",
+    "deptCode": "D25",
+    "deptName": "胸外科",
+    "diagnosisCodes": ["J93.9"],
+    "surgeryCode": "34.03",
+    "surgeryName": "胸腔闭式引流",
+    "billingItems": [
+      {"code": "S027", "name": "胸腔闭式引流", "quantity": 1, "price": 500, "amount": 500, "category": "手术"},
+      {"code": "M020", "name": "引流管", "quantity": 1, "price": 150, "amount": 150, "category": "材料"}
+    ],
+    "totalAmount": 700,
+    "settlementDate": "2026-04-06",
+    "drgCode": "CB23",
+    "drgName": "气胸"
+  },
+  {
+    "recordId": "R046",
+    "patientId": "P046",
+    "deptCode": "D03",
+    "deptName": "骨科",
+    "diagnosisCodes": ["S72.0"],
+    "surgeryCode": "79.51",
+    "surgeryName": "髋关节置换术",
+    "billingItems": [
+      {"code": "M002", "name": "人工髋关节", "quantity": 1, "price": 26000, "amount": 26000, "category": "材料"},
+      {"code": "S002", "name": "关节置换术", "quantity": 1, "price": 8500, "amount": 8500, "category": "手术"}
+    ],
+    "totalAmount": 36000,
+    "settlementDate": "2026-04-06",
+    "drgCode": "IC43",
+    "drgName": "髋关节置换术"
+  },
+  {
+    "recordId": "R047",
+    "patientId": "P047",
+    "deptCode": "D26",
+    "deptName": "烧伤科",
+    "diagnosisCodes": ["T30.0"],
+    "surgeryCode": "86.22",
+    "surgeryName": "烧伤清创术",
+    "billingItems": [
+      {"code": "S028", "name": "烧伤清创", "quantity": 3, "price": 800, "amount": 2400, "category": "手术"},
+      {"code": "M021", "name": "烧伤敷料", "quantity": 10, "price": 120, "amount": 1200, "category": "材料"}
+    ],
+    "totalAmount": 3800,
+    "settlementDate": "2026-04-07",
+    "drgCode": "PY13",
+    "drgName": "烧伤"
+  },
+  {
+    "recordId": "R048",
+    "patientId": "P048",
+    "deptCode": "D27",
+    "deptName": "ICU",
+    "diagnosisCodes": ["I96.9"],
+    "surgeryCode": "96.7",
+    "surgeryName": "机械通气",
+    "billingItems": [
+      {"code": "S013", "name": "呼吸机辅助通气", "quantity": 8, "price": 800, "amount": 6400, "category": "手术"},
+      {"code": "A015", "name": "镇静药", "quantity": 15, "price": 30, "amount": 450, "category": "药品"},
+      {"code": "M022", "name": "静脉营养", "quantity": 8, "price": 100, "amount": 800, "category": "材料"}
+    ],
+    "totalAmount": 7800,
+    "settlementDate": "2026-04-07",
+    "drgCode": "EH23",
+    "drgName": "呼吸衰竭"
+  },
+  {
+    "recordId": "R049",
+    "patientId": "P049",
+    "deptCode": "D28",
+    "deptName": "体检科",
+    "diagnosisCodes": ["Z00.0"],
+    "billingItems": [
+      {"code": "B005", "name": "全身体检", "quantity": 1, "price": 800, "amount": 800, "category": "检查"},
+      {"code": "L006", "name": "生化全套", "quantity": 1, "price": 200, "amount": 200, "category": "检查"}
+    ],
+    "totalAmount": 1200,
+    "settlementDate": "2026-04-08",
+    "drgCode": "ZZ13",
+    "drgName": "健康体检"
+  },
+  {
+    "recordId": "R050",
+    "patientId": "P050",
+    "deptCode": "D01",
+    "deptName": "心内科",
+    "diagnosisCodes": ["I50.9"],
+    "surgeryCode": "35.95",
+    "surgeryName": "起搏器更换",
+    "billingItems": [
+      {"code": "S011", "name": "起搏器更换", "quantity": 1, "price": 5000, "amount": 5000, "category": "手术"},
+      {"code": "M009", "name": "起搏器", "quantity": 1, "price": 20000, "amount": 20000, "category": "材料"}
+    ],
+    "totalAmount": 26000,
+    "settlementDate": "2026-04-08",
+    "drgCode": "FE19",
+    "drgName": "心力衰竭"
+  }
+]

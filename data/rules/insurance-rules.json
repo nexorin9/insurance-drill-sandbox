@@ -1,0 +1,468 @@
+[
+  {
+    "ruleId": "DRG-001",
+    "name": "DRG权重超限",
+    "category": "drg",
+    "description": "当DRG权重超过该病组的正常范围时，医保可能拒付",
+    "condition": {
+      "and": [
+        { "!=": [{ "var": "drgCode" }, null] },
+        { ">": [{ "var": "totalAmount" }, 50000] }
+      ]
+    },
+    "deductionRate": 0.3,
+    "severity": 4,
+    "recommendation": "检查DRG分组是否正确，确认权重设置是否符合医保规定",
+    "enabled": true
+  },
+  {
+    "ruleId": "DRG-002",
+    "name": "手术操作与诊断不匹配",
+    "category": "surgery",
+    "description": "手术编码与主要诊断不匹配，可能存在高套分组问题",
+    "condition": {
+      "and": [
+        { "!=": [{ "var": "surgeryCode" }, null] },
+        { "==": [{ "var": "surgeryCode" }, "99.99"] }
+      ]
+    },
+    "deductionRate": 0.5,
+    "severity": 5,
+    "recommendation": "核实手术操作与诊断的匹配性，确保编码准确",
+    "enabled": true
+  },
+  {
+    "ruleId": "MED-001",
+    "name": "药品使用超指南范围",
+    "category": "medication",
+    "description": "使用超出临床指南范围的药品，可能被医保拒付",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "in": [{ "var": "$.code" }, ["A001", "A002", "A003"]] }
+        ]}
+      ]
+    },
+    "deductionRate": 0.25,
+    "severity": 3,
+    "recommendation": "核对药品使用是否符合临床指南和医保限制",
+    "enabled": true
+  },
+  {
+    "ruleId": "BILL-001",
+    "name": "计费数量与医嘱不一致",
+    "category": "billing",
+    "description": "计费数量超出医嘱范围，可能涉及过度计费",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { ">": [{ "var": "$.quantity" }, 20] }
+        ]}
+      ]
+    },
+    "deductionRate": 0.35,
+    "severity": 4,
+    "recommendation": "核实计费数量与实际医嘱是否一致",
+    "enabled": true
+  },
+  {
+    "ruleId": "BILL-002",
+    "name": "重复计费",
+    "category": "billing",
+    "description": "相同项目在同一次结算中重复计费",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { ">": [{ "var": "billingItems.length" }, 5] },
+        { ">": [{ "var": "totalAmount" }, 30000] }
+      ]
+    },
+    "deductionRate": 0.4,
+    "severity": 5,
+    "recommendation": "检查是否有重复计费项目，删除重复项",
+    "enabled": true
+  },
+  {
+    "ruleId": "MAT-001",
+    "name": "材料加价率违规",
+    "category": "material",
+    "description": "材料加价超过医保规定的最高限价",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "材料"] },
+            { ">": [{ "var": "$.price" }, 5000] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.2,
+    "severity": 3,
+    "recommendation": "检查材料价格是否超过医保限价",
+    "enabled": true
+  },
+  {
+    "ruleId": "DX-001",
+    "name": "诊断与手术不匹配",
+    "category": "diagnosis",
+    "description": "主要诊断与手术操作无关，可能存在诊断升级",
+    "condition": {
+      "and": [
+        { "!=": [{ "var": "diagnosisCodes" }, null] },
+        { "!=": [{ "var": "surgeryCode" }, null] },
+        { "some": [
+          { "var": "diagnosisCodes" },
+          { "==": [{ "var": "$" }, "Z00-Z99"] }
+        ]}
+      ]
+    },
+    "deductionRate": 0.3,
+    "severity": 4,
+    "recommendation": "核对诊断与手术的匹配性，确保诊断准确",
+    "enabled": true
+  },
+  {
+    "ruleId": "LAB-001",
+    "name": "检验项目打包违规",
+    "category": "billing",
+    "description": "检验项目存在打包计费问题，违反医保规定",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "检查"] },
+            { ">": [{ "var": "$.amount" }, 2000] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.25,
+    "severity": 3,
+    "recommendation": "检查检验项目是否有打包计费问题",
+    "enabled": true
+  },
+  {
+    "ruleId": "DRG-003",
+    "name": "高金额病例预警",
+    "category": "drg",
+    "description": "单次结算金额异常高，需要重点审核",
+    "condition": {
+      ">": [{ "var": "totalAmount" }, 80000]
+    },
+    "deductionRate": 0.15,
+    "severity": 2,
+    "recommendation": "对高金额病例进行专项审核，确保计费合理",
+    "enabled": true
+  },
+  {
+    "ruleId": "SUR-001",
+    "name": "手术编码异常",
+    "category": "surgery",
+    "description": "手术编码为非常见编码或无效编码",
+    "condition": {
+      "and": [
+        { "!=": [{ "var": "surgeryCode" }, null] },
+        { "or": [
+          { ">": [{ "var": "surgeryCode" }, "99.9"] },
+          { "<": [{ "var": "surgeryCode" }, "0"] }
+        ]}
+      ]
+    },
+    "deductionRate": 0.45,
+    "severity": 5,
+    "recommendation": "核实手术编码的准确性，必要时更正",
+    "enabled": true
+  },
+  {
+    "ruleId": "BED-001",
+    "name": "床位费超标准",
+    "category": "billing",
+    "description": "床位费超过医保规定的标准费用上限",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "床位费"] },
+            { ">": [{ "var": "$.amount" }, 100] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.15,
+    "severity": 2,
+    "recommendation": "核对床位费标准，确保不超过医保上限",
+    "enabled": true
+  },
+  {
+    "ruleId": "NUR-001",
+    "name": "护理费超标准",
+    "category": "billing",
+    "description": "护理费等级与实际护理等级不匹配",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "护理费"] },
+            { ">": [{ "var": "$.amount" }, 80] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.2,
+    "severity": 3,
+    "recommendation": "核实护理费等级与实际护理内容是否匹配",
+    "enabled": true
+  },
+  {
+    "ruleId": "TCM-001",
+    "name": "中医服务超范围",
+    "category": "service",
+    "description": "中医服务项目超出医保报销范围",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "in": [{ "var": "$.code" }, ["F001", "F002", "F003", "F004", "F005"]] }
+        ]}
+      ]
+    },
+    "deductionRate": 0.35,
+    "severity": 4,
+    "recommendation": "核对中医服务项目是否在医保报销范围内",
+    "enabled": true
+  },
+  {
+    "ruleId": "REH-001",
+    "name": "康复服务超范围",
+    "category": "service",
+    "description": "康复服务项目次数超出规定限制",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "康复"] },
+            { ">": [{ "var": "$.quantity" }, 30] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.3,
+    "severity": 4,
+    "recommendation": "核对康复服务项目次数是否超过医保限制",
+    "enabled": true
+  },
+  {
+    "ruleId": "ANT-001",
+    "name": "抗菌药物使用超指南",
+    "category": "medication",
+    "description": "抗菌药物使用不符合临床应用指南",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "抗菌药物"] },
+            { ">": [{ "var": "$.amount" }, 500] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.4,
+    "severity": 5,
+    "recommendation": "审查抗菌药物使用是否符合指南和分级管理要求",
+    "enabled": true
+  },
+  {
+    "ruleId": "GLU-001",
+    "name": "糖皮质激素使用超量",
+    "category": "medication",
+    "description": "糖皮质激素使用剂量或疗程超出医保限制",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "in": [{ "var": "$.code" }, ["H001", "H002", "H003"]] },
+            { ">": [{ "var": "$.quantity" }, 100] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.35,
+    "severity": 4,
+    "recommendation": "核实糖皮质激素使用的剂量和疗程是否符合规定",
+    "enabled": true
+  },
+  {
+    "ruleId": "NUT-001",
+    "name": "肠外营养使用超范围",
+    "category": "medication",
+    "description": "肠外营养液使用不符合医保报销适应症",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "营养支持"] },
+            { ">": [{ "var": "$.amount" }, 3000] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.3,
+    "severity": 4,
+    "recommendation": "核对肠外营养使用的适应症是否符合医保规定",
+    "enabled": true
+  },
+  {
+    "ruleId": "IMG-001",
+    "name": "大型检查阳性率不达标",
+    "category": "imaging",
+    "description": "CT/MRI等大型检查阳性率低于医保要求标准",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "in": [{ "var": "$.category" }, ["CT", "MRI", "PET-CT"]] },
+            { ">": [{ "var": "$.quantity" }, 2] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.25,
+    "severity": 3,
+    "recommendation": "核查大型检查的临床适应症和阳性率",
+    "enabled": true
+  },
+  {
+    "ruleId": "BLO-001",
+    "name": "用血费用超标准",
+    "category": "billing",
+    "description": "用血费用超过医保规定的收费标准",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "in": [{ "var": "$.code" }, ["B001", "B002", "B003"]] },
+            { ">": [{ "var": "$.amount" }, 1000] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.3,
+    "severity": 4,
+    "recommendation": "核实用血费用的合理性和收费标准",
+    "enabled": true
+  },
+  {
+    "ruleId": "INJ-001",
+    "name": "注射费超标准",
+    "category": "billing",
+    "description": "注射费收费超过医保规定标准",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "in": [{ "var": "$.category" }, ["肌肉注射", "静脉注射", "静脉输液"]] },
+            { ">": [{ "var": "$.quantity" }, 10] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.2,
+    "severity": 3,
+    "recommendation": "核对注射项目收费是否符合医保标准",
+    "enabled": true
+  },
+  {
+    "ruleId": "ANR-001",
+    "name": "麻醉项目超范围",
+    "category": "anesthesia",
+    "description": "麻醉项目服务内容与收费不匹配",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "麻醉"] },
+            { ">": [{ "var": "$.amount" }, 2000] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.35,
+    "severity": 4,
+    "recommendation": "核实麻醉项目服务内容与收费标准的匹配性",
+    "enabled": true
+  },
+  {
+    "ruleId": "ICU-001",
+    "name": "ICU服务超住院天数比例",
+    "category": "service",
+    "description": "ICU服务天数占住院总天数比例异常",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "ICU"] },
+            { ">": [{ "var": "$.quantity" }, 5] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.4,
+    "severity": 5,
+    "recommendation": "核实ICU服务的临床必要性",
+    "enabled": true
+  },
+  {
+    "ruleId": "PAT-001",
+    "name": "病理检查超标准",
+    "category": "pathology",
+    "description": "病理检查项目收费超过医保标准",
+    "condition": {
+      "and": [
+        { "var": "billingItems" },
+        { "some": [
+          { "var": "billingItems" },
+          { "and": [
+            { "==": [{ "var": "$.category" }, "病理检查"] },
+            { ">": [{ "var": "$.amount" }, 1500] }
+          ]}
+        ]}
+      ]
+    },
+    "deductionRate": 0.25,
+    "severity": 3,
+    "recommendation": "核对病理检查项目的收费标准",
+    "enabled": true
+  }
+]

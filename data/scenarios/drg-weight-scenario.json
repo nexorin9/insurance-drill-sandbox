@@ -1,0 +1,18 @@
+{
+  "scenarioId": "drg-weight-scenario",
+  "name": "DRG权重专项演练",
+  "description": "针对DRG权重超限的专项演练，重点检查高金额病例的DRG分组准确性",
+  "category": "drg",
+  "targetRules": ["DRG-001", "DRG-003"],
+  "includedCategories": ["drg"],
+  "excludedCategories": [],
+  "riskThreshold": {
+    "high": 0.6,
+    "medium": 0.3
+  },
+  "recommendedActions": [
+    "检查DRG分组是否正确",
+    "核对权重设置是否符合医保规定",
+    "审核高金额病例的计费合理性"
+  ]
+}

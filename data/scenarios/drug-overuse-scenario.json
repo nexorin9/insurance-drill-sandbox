@@ -1,0 +1,19 @@
+{
+  "scenarioId": "drug-overuse-scenario",
+  "name": "药品滥用演练",
+  "description": "针对药品使用超指南范围的专项演练，检查药品计费合规性",
+  "category": "medication",
+  "targetRules": ["MED-001", "ANT-001", "GLU-001", "NUT-001"],
+  "includedCategories": ["medication"],
+  "excludedCategories": [],
+  "riskThreshold": {
+    "high": 0.55,
+    "medium": 0.3
+  },
+  "recommendedActions": [
+    "核对药品使用是否符合临床指南",
+    "审查抗菌药物使用分级",
+    "检查糖皮质激素使用剂量和疗程",
+    "核实肠外营养适应症"
+  ]
+}

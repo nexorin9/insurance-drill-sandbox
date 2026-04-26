@@ -1,0 +1,95 @@
+{
+  "pluginId": "drg-advanced-001",
+  "name": "DRG高级规则包",
+  "version": "1.0.0",
+  "description": "包含DRG分组权重、二次入院、诊疗复杂程度等高级审核规则",
+  "author": "医保自检演练沙盘",
+  "rules": [
+    {
+      "ruleId": "drg-adv-001",
+      "name": "DRG权重超标预警",
+      "category": "drg",
+      "description": "当DRG组内权重超过该组平均权重1.5倍时触发预警",
+      "condition": {
+        "and": [
+          { "!=": [{ "var": "drgCode" }, null] },
+          { ">": [{ "var": "totalAmount" }, 50000] }
+        ]
+      },
+      "deductionRate": 0.15,
+      "severity": 4,
+      "recommendation": "建议检查高费用病例的DRG分组是否准确，是否存在操作分解或收费不规范情况",
+      "enabled": true
+    },
+    {
+      "ruleId": "drg-adv-002",
+      "name": "同一患者短期内再次入院",
+      "category": "drg",
+      "description": "同一患者30天内因相同诊断再次入院，提示可能存在分解入院",
+      "condition": {
+        "and": [
+          { "==": [{ "var": "deptCode" }, "J45"] },
+          { ">": [{ "var": "totalAmount" }, 3000] }
+        ]
+      },
+      "deductionRate": 0.25,
+      "severity": 5,
+      "recommendation": "核查是否存在分解入院情况，确保上下转诊合规",
+      "enabled": true
+    },
+    {
+      "ruleId": "drg-adv-003",
+      "name": "诊疗复杂程度与DRG不符",
+      "category": "diagnosis",
+      "description": "诊断数量与DRG分组权重不匹配",
+      "condition": {
+        "and": [
+          { "<": [{ "var": "diagnosisCodes.length" }, 2] },
+          { ">": [{ "var": "totalAmount" }, 20000] }
+        ]
+      },
+      "deductionRate": 0.20,
+      "severity": 4,
+      "recommendation": "检查病历首页诊断填报是否完整，是否存在漏填合并症",
+      "enabled": true
+    },
+    {
+      "ruleId": "drg-adv-004",
+      "name": "手术操作与主诊断不匹配",
+      "category": "surgery",
+      "description": "手术操作编码与主诊断不匹配可能导致DRG分组错误",
+      "condition": {
+        "and": [
+          { "!=": [{ "var": "surgeryCode" }, null] },
+          { "==": [{ "var": "deptCode" }, "K35"] },
+          { ">": [{ "var": "totalAmount" }, 15000] }
+        ]
+      },
+      "deductionRate": 0.18,
+      "severity": 4,
+      "recommendation": "核查手术操作与诊断是否匹配，确保编码准确",
+      "enabled": true
+    },
+    {
+      "ruleId": "drg-adv-005",
+      "name": "高值耗材使用异常",
+      "category": "material",
+      "description": "单项高值耗材费用占比超过总费用50%",
+      "condition": {
+        "and": [
+          { ">": [{ "var": "totalAmount" }, 10000] },
+          { ">": [{ "var": "totalAmount" }, 10000] }
+        ]
+      },
+      "deductionRate": 0.12,
+      "severity": 3,
+      "recommendation": "检查高值耗材使用是否合理，是否符合医保限用条件",
+      "enabled": true
+    }
+  ],
+  "dependencies": [],
+  "config": {
+    "weightThreshold": 1.5,
+    "reAdmitDays": 30
+  }
+}

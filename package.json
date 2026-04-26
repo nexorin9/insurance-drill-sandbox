@@ -1,0 +1,38 @@
+{
+  "name": "insurance-drill-sandbox",
+  "version": "1.0.0",
+  "description": "医保自检演练沙盘 - 医保局审核规则模拟器，辅助医保办在提交前主动整改",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "cli": "node --loader ts-node/esm src/cli/cli.ts",
+    "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
+    "lint": "eslint src/**/*.ts"
+  },
+  "keywords": [
+    "medical-insurance",
+    "drg",
+    "simulation",
+    "audit",
+    "healthcare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "csv-parse": "^5.5.3",
+    "xlsx": "^0.18.5"
+  },
+  "optionalDependencies": {
+    "html-pdf-node": "^1.0.8"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.11.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

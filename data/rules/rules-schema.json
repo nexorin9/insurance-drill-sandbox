@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "医保规则配置",
+  "description": "医保自检演练沙盘规则配置JSON Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["ruleId", "name", "category", "condition", "deductionRate", "severity", "recommendation", "enabled"],
+    "properties": {
+      "ruleId": {
+        "type": "string",
+        "description": "规则唯一标识符，格式：类别-序号（如DRG-001）",
+        "pattern": "^[A-Z]{2,4}-[0-9]{3}$"
+      },
+      "name": {
+        "type": "string",
+        "description": "规则名称",
+        "minLength": 1,
+        "maxLength": 50
+      },
+      "category": {
+        "type": "string",
+        "description": "规则类别",
+        "enum": ["drg", "surgery", "medication", "billing", "material", "diagnosis", "imaging", "service", "anesthesia", "pathology", "admtype"]
+      },
+      "description": {
+        "type": "string",
+        "description": "规则描述，说明触发条件",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "condition": {
+        "type": "object",
+        "description": "json-logic格式的规则条件"
+      },
+      "deductionRate": {
+        "type": "number",
+        "description": "扣款比例（0-1之间）",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "severity": {
+        "type": "integer",
+        "description": "严重程度（1-5，5最严重）",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "recommendation": {
+        "type": "string",
+        "description": "整改建议",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "enabled": {
+        "type": "boolean",
+        "description": "规则是否启用"
+      }
+    }
+  }
+}
